@@ -1,48 +1,61 @@
 # PyEnergyX
 
-PyEnergyX is a robust Python library aimed at professionals in the energy industry. It provides a reliable and accurate method for converting between various energy units.
+Convert energy and power units in Python, and see what they mean in everyday things.
+*Convierte unidades de energía y potencia, y las traduce a cosas que se entienden.*
 
-## Overview
+**[Interactive converter](https://abantoslab.com/en/energy-converter/)** · **[Conversor interactivo](https://abantoslab.com/conversor-de-energia/)**
 
-With PyEnergyX, you can conveniently convert between common units as well as less conventional ones like Tonne of Coal Equivalent, Barrel of Aviation Gasoline, BTU, tons of coal, barrels of oil, joules, and many more. 
+```python
+import pyenergyx as px
 
-The main source for the conversion factors used in this library is the Energy Information Administration (eia.gov) and the American Physical Society (aps.org), which ensures high accuracy and reliability of the conversions.
+px.humanize(5, "kW")                 # '500 LED bulbs switched on'
+px.humanize(5, "kW", lang="es")      # '500 bombillas LED encendidas'
 
-## Installation
+px.convert(1, "oil_bbl", "kWh")      # 1665.8
+px.convert(100, "CV", "kW")          # 73.5
 
-To install PyEnergyX, you can use pip to install directly from the GitHub repository:
+px.energy(5, "kW", hours=2)          # 10.0 kWh
+px.power(10, "kWh", hours=2)         # 5.0 kW
 
-```pip install git+https://github.com/mariodgr/pyenergyx.git```
-
-## Usage
-Here's how to use PyEnergyX:
-
-First, import the EnergyConverter class and create an instance:
-
-```
-from pyenergyx import EnergyConverter
-
-converter = EnergyConverter()
-```
-You can get a list of all available energy units:
-
-```
-units = converter.get_units()
-# Returns a list of dictionaries with 'abbreviation' and 'name' of a unit
+for q in px.equivalents(1, "MWh"):
+    print(q.text, "|", q.basis, "|", q.source)
 ```
 
-To convert from one energy unit to another, use the convert() method:
+## Install
 
+```bash
+pip install git+https://github.com/mariodgr/pyenergyx.git
 ```
-result = converter.convert(1000, 'J', 'kWh')
-# Converts 1000 Joules to Kilowatt Hours
+
+No dependencies. Python 3.9 or later.
+
+## Command line
+
+```bash
+python -m pyenergyx 5 kW              # 5 kW in everyday things
+python -m pyenergyx 5 kW hp           # 5 kW in horsepower
+python -m pyenergyx 5 kW --lang es    # in Spanish
 ```
 
-## Error Handling
-The ConversionError exception will be raised if there are any issues during the conversion process, such as unknown units or invalid values.
+## What is inside
 
-## Contributing
-Contributions to PyEnergyX are very welcome! Feel free to fork the repository and submit pull requests.
+- **56 units.** From the electronvolt to the exajoule, with oil, gas, coal, wood, hydrogen, uranium and power units. `px.units()` lists them.
+- **Energy and power are kept apart.** A kilowatt is not a kilowatt-hour. Mixing them raises an error that explains why, and `energy()` and `power()` join them through time.
+- **25 everyday equivalents.** Bulbs, showers, homes, wind turbines, cities. Each one states its assumption and its source.
+- **NumPy and pandas.** `convert()` accepts arrays and series.
+
+## Accuracy
+
+Units such as the kilowatt-hour or the Btu are exact. Fuels are not: their heat content depends on origin and year.
+The factors for oil, gas and coal come from the U.S. Energy Information Administration and are gross calorific values.
+Wood, butane and hydrogen use net calorific values. Everyday equivalents are rounded and meant to give an idea of scale.
+Homes and cities use figures for Spain. All the values and sources are in [`data.json`](pyenergyx/data.json).
+
+## History
+
+An idea from 2021, first published in July 2023 and rewritten in December 2026 with Claude Opus 5.6. See the [changelog](CHANGELOG.md).
+Code written for version 0.2 keeps working.
 
 ## License
-This project is open source, provided under the MIT License. Feel free to use, modify, and distribute PyEnergyX as you see fit.
+
+[MIT](LICENSE). By Mario D. González Ronda, [Abantos Lab](https://abantoslab.com).

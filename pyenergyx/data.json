@@ -1,0 +1,1022 @@
+{
+ "units": [
+  {
+   "id": "Wh",
+   "kind": "energy",
+   "factor": 3600,
+   "symbol": "Wh",
+   "es": "Vatio hora",
+   "en": "Watt-hour",
+   "group": "electricity",
+   "source": "exact",
+   "label": "Wh"
+  },
+  {
+   "id": "kWh",
+   "kind": "energy",
+   "factor": 3600000.0,
+   "symbol": "kWh",
+   "es": "Kilovatio hora",
+   "en": "Kilowatt-hour",
+   "group": "electricity",
+   "source": "exact",
+   "label": "kWh"
+  },
+  {
+   "id": "MWh",
+   "kind": "energy",
+   "factor": 3600000000.0,
+   "symbol": "MWh",
+   "es": "Megavatio hora",
+   "en": "Megawatt-hour",
+   "group": "electricity",
+   "source": "exact",
+   "label": "MWh"
+  },
+  {
+   "id": "GWh",
+   "kind": "energy",
+   "factor": 3600000000000.0,
+   "symbol": "GWh",
+   "es": "Gigavatio hora",
+   "en": "Gigawatt-hour",
+   "group": "electricity",
+   "source": "exact",
+   "label": "GWh"
+  },
+  {
+   "id": "TWh",
+   "kind": "energy",
+   "factor": 3600000000000000.0,
+   "symbol": "TWh",
+   "es": "Teravatio hora",
+   "en": "Terawatt-hour",
+   "group": "electricity",
+   "source": "exact",
+   "label": "TWh"
+  },
+  {
+   "id": "TWyr",
+   "kind": "energy",
+   "factor": 3.1536e+19,
+   "symbol": "TW·año",
+   "es": "Teravatio año (365 días)",
+   "en": "Terawatt-year (365 days)",
+   "group": "electricity",
+   "source": "exact",
+   "label": "TWyr"
+  },
+  {
+   "id": "J",
+   "kind": "energy",
+   "factor": 1,
+   "symbol": "J",
+   "es": "Julio",
+   "en": "Joule",
+   "group": "joules",
+   "source": "exact",
+   "label": "J"
+  },
+  {
+   "id": "kJ",
+   "kind": "energy",
+   "factor": 1000.0,
+   "symbol": "kJ",
+   "es": "Kilojulio",
+   "en": "Kilojoule",
+   "group": "joules",
+   "source": "exact",
+   "label": "kJ"
+  },
+  {
+   "id": "MJ",
+   "kind": "energy",
+   "factor": 1000000.0,
+   "symbol": "MJ",
+   "es": "Megajulio",
+   "en": "Megajoule",
+   "group": "joules",
+   "source": "exact",
+   "label": "MJ"
+  },
+  {
+   "id": "GJ",
+   "kind": "energy",
+   "factor": 1000000000.0,
+   "symbol": "GJ",
+   "es": "Gigajulio",
+   "en": "Gigajoule",
+   "group": "joules",
+   "source": "exact",
+   "label": "GJ"
+  },
+  {
+   "id": "TJ",
+   "kind": "energy",
+   "factor": 1000000000000.0,
+   "symbol": "TJ",
+   "es": "Terajulio",
+   "en": "Terajoule",
+   "group": "joules",
+   "source": "exact",
+   "label": "TJ"
+  },
+  {
+   "id": "PJ",
+   "kind": "energy",
+   "factor": 1000000000000000.0,
+   "symbol": "PJ",
+   "es": "Petajulio",
+   "en": "Petajoule",
+   "group": "joules",
+   "source": "exact",
+   "label": "PJ"
+  },
+  {
+   "id": "EJ",
+   "kind": "energy",
+   "factor": 1e+18,
+   "symbol": "EJ",
+   "es": "Exajulio",
+   "en": "Exajoule",
+   "group": "joules",
+   "source": "exact",
+   "label": "EJ"
+  },
+  {
+   "id": "cal",
+   "kind": "energy",
+   "factor": 4.184,
+   "symbol": "cal",
+   "es": "Caloría",
+   "en": "Calorie",
+   "group": "calories",
+   "source": "exact",
+   "label": "cal"
+  },
+  {
+   "id": "kcal",
+   "kind": "energy",
+   "factor": 4184,
+   "symbol": "kcal",
+   "es": "Kilocaloría",
+   "en": "Kilocalorie",
+   "group": "calories",
+   "source": "exact",
+   "label": "kcal"
+  },
+  {
+   "id": "food_calorie",
+   "kind": "energy",
+   "factor": 4184,
+   "symbol": "Cal",
+   "es": "Caloría de los alimentos",
+   "en": "Food calorie",
+   "group": "calories",
+   "source": "exact",
+   "label": "Food Calorie"
+  },
+  {
+   "id": "thermie",
+   "kind": "energy",
+   "factor": 4184000.0,
+   "symbol": "te",
+   "es": "Termia",
+   "en": "Thermie",
+   "group": "calories",
+   "source": "exact",
+   "label": "te"
+  },
+  {
+   "id": "Btu",
+   "kind": "energy",
+   "factor": 1055.05585262,
+   "symbol": "Btu",
+   "es": "Unidad térmica británica",
+   "en": "British thermal unit",
+   "group": "imperial",
+   "source": "exact",
+   "label": "Btu"
+  },
+  {
+   "id": "therm",
+   "kind": "energy",
+   "factor": 105505585.262,
+   "symbol": "thm",
+   "es": "Therm",
+   "en": "Therm",
+   "group": "imperial",
+   "source": "exact",
+   "label": "Therm"
+  },
+  {
+   "id": "MMBtu",
+   "kind": "energy",
+   "factor": 1055055852.62,
+   "symbol": "MMBtu",
+   "es": "Millón de Btu",
+   "en": "Million Btu",
+   "group": "imperial",
+   "source": "exact",
+   "label": "MMBtu"
+  },
+  {
+   "id": "quad",
+   "kind": "energy",
+   "factor": 1.05505585262e+18,
+   "symbol": "quad",
+   "es": "Quad",
+   "en": "Quad",
+   "group": "imperial",
+   "source": "exact",
+   "label": "quad"
+  },
+  {
+   "id": "horsepower_h",
+   "kind": "energy",
+   "factor": 2684519.5376961734,
+   "symbol": "hp·h",
+   "es": "Caballo de potencia hora",
+   "en": "Horsepower-hour",
+   "group": "imperial",
+   "source": "exact",
+   "label": "hph"
+  },
+  {
+   "id": "ft_lbf",
+   "kind": "energy",
+   "factor": 1.3558179483314,
+   "symbol": "ft·lbf",
+   "es": "Pie libra",
+   "en": "Foot-pound",
+   "group": "imperial",
+   "source": "exact",
+   "label": "ft·lbf"
+  },
+  {
+   "id": "toe",
+   "kind": "energy",
+   "factor": 41868000000.0,
+   "symbol": "tep",
+   "es": "Tonelada equivalente de petróleo",
+   "en": "Tonne of oil equivalent",
+   "group": "oil",
+   "source": "IEA, by definition",
+   "label": "toe"
+  },
+  {
+   "id": "boe",
+   "kind": "energy",
+   "factor": 6119323945.196,
+   "symbol": "bep",
+   "es": "Barril equivalente de petróleo",
+   "en": "Barrel of oil equivalent",
+   "group": "oil",
+   "source": "5.8 MMBtu, by convention",
+   "label": "boe"
+  },
+  {
+   "id": "oil_bbl",
+   "kind": "energy",
+   "factor": 5996937466.29208,
+   "symbol": "bbl",
+   "es": "Barril de petróleo",
+   "en": "Barrel of crude oil",
+   "group": "oil",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "bbl Oil"
+  },
+  {
+   "id": "litre_gasoline",
+   "kind": "energy",
+   "factor": 33505677.387312356,
+   "symbol": "L gasolina",
+   "es": "Litro de gasolina",
+   "en": "Litre of gasoline",
+   "group": "oil",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "L Gasoline"
+  },
+  {
+   "id": "litre_diesel",
+   "kind": "energy",
+   "factor": 38290306.50212276,
+   "symbol": "L gasóleo",
+   "es": "Litro de gasóleo",
+   "en": "Litre of diesel",
+   "group": "oil",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "L Diesel"
+  },
+  {
+   "id": "gal_gasoline",
+   "kind": "energy",
+   "factor": 126832786.01283452,
+   "symbol": "gal gasolina",
+   "es": "Galón de gasolina",
+   "en": "Gallon of gasoline",
+   "group": "oil",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "gal Gasoline"
+  },
+  {
+   "id": "gal_diesel",
+   "kind": "energy",
+   "factor": 144944577.4461073,
+   "symbol": "gal gasóleo",
+   "es": "Galón de gasóleo",
+   "en": "Gallon of diesel",
+   "group": "oil",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "gal Diesel"
+  },
+  {
+   "id": "gal_heating_oil",
+   "kind": "energy",
+   "factor": 146125235.58787,
+   "symbol": "gal calefacción",
+   "es": "Galón de gasóleo de calefacción",
+   "en": "Gallon of heating oil",
+   "group": "oil",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "gal Heating Oil"
+  },
+  {
+   "id": "bbl_residual_oil",
+   "kind": "energy",
+   "factor": 6633136145.42194,
+   "symbol": "bbl fuelóleo",
+   "es": "Barril de fuelóleo",
+   "en": "Barrel of residual fuel oil",
+   "group": "oil",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "bbl Residual Oil"
+  },
+  {
+   "id": "bbl_av_gasoline",
+   "kind": "energy",
+   "factor": 5325921944.02576,
+   "symbol": "bbl aviación",
+   "es": "Barril de gasolina de aviación",
+   "en": "Barrel of aviation gasoline",
+   "group": "oil",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "bbl Aviation Gasoline"
+  },
+  {
+   "id": "m3_ng",
+   "kind": "energy",
+   "factor": 38600267.85691322,
+   "symbol": "m³ gas",
+   "es": "Metro cúbico de gas natural",
+   "en": "Cubic metre of natural gas",
+   "group": "gas",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "m3 NG"
+  },
+  {
+   "id": "cubic_foot_ng",
+   "kind": "energy",
+   "factor": 1093037.86331432,
+   "symbol": "ft³ gas",
+   "es": "Pie cúbico de gas natural",
+   "en": "Cubic foot of natural gas",
+   "group": "gas",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "ft3 NG"
+  },
+  {
+   "id": "gal_propane",
+   "kind": "energy",
+   "factor": 96486967.83380423,
+   "symbol": "gal propano",
+   "es": "Galón de propano",
+   "en": "Gallon of propane",
+   "group": "gas",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "gal Propane"
+  },
+  {
+   "id": "butane_bottle",
+   "kind": "energy",
+   "factor": 591250000.0,
+   "symbol": "bombona",
+   "es": "Bombona de butano de 12,5 kg",
+   "en": "12.5 kg butane bottle",
+   "group": "gas",
+   "source": "IPCC 2006, net calorific value, LPG 47.3 MJ/kg",
+   "label": "Butane bottle"
+  },
+  {
+   "id": "kg_hydrogen",
+   "kind": "energy",
+   "factor": 120000000.0,
+   "symbol": "kg H₂",
+   "es": "Kilo de hidrógeno",
+   "en": "Kilogram of hydrogen",
+   "group": "gas",
+   "source": "Net calorific value, 120 MJ/kg",
+   "label": "kg H2"
+  },
+  {
+   "id": "tce",
+   "kind": "energy",
+   "factor": 29307600000.0,
+   "symbol": "tec",
+   "es": "Tonelada equivalente de carbón",
+   "en": "Tonne of coal equivalent",
+   "group": "solid",
+   "source": "7 Gcal, by convention",
+   "label": "tce"
+  },
+  {
+   "id": "short_ton_coal",
+   "kind": "energy",
+   "factor": 19856151146.3084,
+   "symbol": "st carbón",
+   "es": "Tonelada corta de carbón",
+   "en": "Short ton of coal",
+   "group": "solid",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "st Coal"
+  },
+  {
+   "id": "long_ton_coal",
+   "kind": "energy",
+   "factor": 22238889283.865414,
+   "symbol": "lt carbón",
+   "es": "Tonelada larga de carbón",
+   "en": "Long ton of coal",
+   "group": "solid",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "lt Coal"
+  },
+  {
+   "id": "cord_wood",
+   "kind": "energy",
+   "factor": 21101117052.4,
+   "symbol": "cuerda leña",
+   "es": "Cuerda de leña",
+   "en": "Cord of wood",
+   "group": "solid",
+   "source": "EIA, U.S. Energy Information Administration",
+   "label": "cord Wood"
+  },
+  {
+   "id": "kg_wood",
+   "kind": "energy",
+   "factor": 15600000.0,
+   "symbol": "kg leña",
+   "es": "Kilo de leña",
+   "en": "Kilogram of firewood",
+   "group": "solid",
+   "source": "IPCC 2006, net calorific value, 15.6 MJ/kg",
+   "label": "kg Wood"
+  },
+  {
+   "id": "eV",
+   "kind": "energy",
+   "factor": 1.602176634e-19,
+   "symbol": "eV",
+   "es": "Electronvoltio",
+   "en": "Electronvolt",
+   "group": "other",
+   "source": "exact",
+   "label": "eV"
+  },
+  {
+   "id": "g_U235",
+   "kind": "energy",
+   "factor": 82000000000.0,
+   "symbol": "g U-235",
+   "es": "Gramo de uranio 235, fisión completa",
+   "en": "Gram of uranium-235, full fission",
+   "group": "other",
+   "source": "About 200 MeV per fission",
+   "label": "g U-235"
+  },
+  {
+   "id": "tonneTNT",
+   "kind": "energy",
+   "factor": 4184000000.0,
+   "symbol": "t TNT",
+   "es": "Tonelada de TNT",
+   "en": "Tonne of TNT",
+   "group": "other",
+   "source": "exact",
+   "label": "tTNT"
+  },
+  {
+   "id": "W",
+   "kind": "power",
+   "factor": 1,
+   "symbol": "W",
+   "es": "Vatio",
+   "en": "Watt",
+   "group": "power",
+   "source": "exact",
+   "label": "W"
+  },
+  {
+   "id": "kW",
+   "kind": "power",
+   "factor": 1000.0,
+   "symbol": "kW",
+   "es": "Kilovatio",
+   "en": "Kilowatt",
+   "group": "power",
+   "source": "exact",
+   "label": "kW"
+  },
+  {
+   "id": "MW",
+   "kind": "power",
+   "factor": 1000000.0,
+   "symbol": "MW",
+   "es": "Megavatio",
+   "en": "Megawatt",
+   "group": "power",
+   "source": "exact",
+   "label": "MW"
+  },
+  {
+   "id": "GW",
+   "kind": "power",
+   "factor": 1000000000.0,
+   "symbol": "GW",
+   "es": "Gigavatio",
+   "en": "Gigawatt",
+   "group": "power",
+   "source": "exact",
+   "label": "GW"
+  },
+  {
+   "id": "TW",
+   "kind": "power",
+   "factor": 1000000000000.0,
+   "symbol": "TW",
+   "es": "Teravatio",
+   "en": "Terawatt",
+   "group": "power",
+   "source": "exact",
+   "label": "TW"
+  },
+  {
+   "id": "hp",
+   "kind": "power",
+   "factor": 745.6998715822702,
+   "symbol": "hp",
+   "es": "Caballo de potencia inglés",
+   "en": "Mechanical horsepower",
+   "group": "power",
+   "source": "exact",
+   "label": "hp"
+  },
+  {
+   "id": "CV",
+   "kind": "power",
+   "factor": 735.49875,
+   "symbol": "CV",
+   "es": "Caballo de vapor",
+   "en": "Metric horsepower",
+   "group": "power",
+   "source": "exact",
+   "label": "CV"
+  },
+  {
+   "id": "kcal_h",
+   "kind": "power",
+   "factor": 1.1622222222222223,
+   "symbol": "kcal/h",
+   "es": "Kilocaloría por hora",
+   "en": "Kilocalorie per hour",
+   "group": "power",
+   "source": "exact",
+   "label": "kcal/h"
+  },
+  {
+   "id": "Btu_h",
+   "kind": "power",
+   "factor": 0.2930710701722222,
+   "symbol": "Btu/h",
+   "es": "Btu por hora",
+   "en": "Btu per hour",
+   "group": "power",
+   "source": "exact",
+   "label": "Btu/h"
+  },
+  {
+   "id": "TR",
+   "kind": "power",
+   "factor": 3516.8528420666667,
+   "symbol": "TR",
+   "es": "Tonelada de refrigeración",
+   "en": "Ton of refrigeration",
+   "group": "power",
+   "source": "exact",
+   "label": "TR"
+  }
+ ],
+ "equivalents": [
+  {
+   "id": "bulb",
+   "kind": "power",
+   "value": 10,
+   "es": [
+    "bombilla LED encendida",
+    "bombillas LED encendidas"
+   ],
+   "en": [
+    "LED bulb switched on",
+    "LED bulbs switched on"
+   ],
+   "basis_es": "10 W cada una",
+   "basis_en": "10 W each",
+   "source": "Assumption"
+  },
+  {
+   "id": "laptop",
+   "kind": "power",
+   "value": 50,
+   "es": [
+    "portátil en uso",
+    "portátiles en uso"
+   ],
+   "en": [
+    "laptop in use",
+    "laptops in use"
+   ],
+   "basis_es": "50 W cada uno",
+   "basis_en": "50 W each",
+   "source": "Assumption"
+  },
+  {
+   "id": "person",
+   "kind": "power",
+   "value": 100,
+   "es": [
+    "persona en reposo",
+    "personas en reposo"
+   ],
+   "en": [
+    "person at rest",
+    "people at rest"
+   ],
+   "basis_es": "El calor que desprende el cuerpo, unos 100 W",
+   "basis_en": "Body heat, about 100 W",
+   "source": "Rounded physiological value"
+  },
+  {
+   "id": "home",
+   "kind": "power",
+   "value": 399.5433789954338,
+   "es": [
+    "casa, de media",
+    "casas, de media"
+   ],
+   "en": [
+    "home, on average",
+    "homes, on average"
+   ],
+   "basis_es": "3.500 kWh al año, unos 400 W de media",
+   "basis_en": "3,500 kWh a year, about 400 W on average",
+   "source": "IDAE: about 3,500 kWh a year"
+  },
+  {
+   "id": "panel",
+   "kind": "power",
+   "value": 450,
+   "es": [
+    "panel solar a pleno sol",
+    "paneles solares a pleno sol"
+   ],
+   "en": [
+    "solar panel in full sun",
+    "solar panels in full sun"
+   ],
+   "basis_es": "450 W cada uno",
+   "basis_en": "450 W each",
+   "source": "Assumption"
+  },
+  {
+   "id": "kettle",
+   "kind": "power",
+   "value": 2000,
+   "es": [
+    "hervidor de agua en marcha",
+    "hervidores de agua en marcha"
+   ],
+   "en": [
+    "kettle switched on",
+    "kettles switched on"
+   ],
+   "basis_es": "2.000 W cada uno",
+   "basis_en": "2,000 W each",
+   "source": "Assumption"
+  },
+  {
+   "id": "charger",
+   "kind": "power",
+   "value": 150000.0,
+   "es": [
+    "coche eléctrico en carga rápida",
+    "coches eléctricos en carga rápida"
+   ],
+   "en": [
+    "electric car on a fast charger",
+    "electric cars on fast chargers"
+   ],
+   "basis_es": "150 kW cada uno",
+   "basis_en": "150 kW each",
+   "source": "Assumption"
+  },
+  {
+   "id": "turbine",
+   "kind": "power",
+   "value": 4600000.0,
+   "es": [
+    "aerogenerador a plena potencia",
+    "aerogeneradores a plena potencia"
+   ],
+   "en": [
+    "wind turbine at full power",
+    "wind turbines at full power"
+   ],
+   "basis_es": "4,6 MW, la media de los instalados en tierra en Europa en 2024",
+   "basis_en": "4.6 MW, the average installed onshore in Europe in 2024",
+   "source": "WindEurope 2024"
+  },
+  {
+   "id": "city",
+   "kind": "power",
+   "value": 59360730.59360731,
+   "es": [
+    "ciudad de 100.000 habitantes",
+    "ciudades de 100.000 habitantes"
+   ],
+   "en": [
+    "city of 100,000 people",
+    "cities of 100,000 people"
+   ],
+   "basis_es": "Unos 59 MW de media, con su industria y sus servicios",
+   "basis_en": "About 59 MW on average, industry and services included",
+   "source": "Red Eléctrica 2025: 256,086 GWh; INE population: about 5,200 kWh per person a year, industry included"
+  },
+  {
+   "id": "reactor",
+   "kind": "power",
+   "value": 1000000000.0,
+   "es": [
+    "reactor nuclear",
+    "reactores nucleares"
+   ],
+   "en": [
+    "nuclear reactor",
+    "nuclear reactors"
+   ],
+   "basis_es": "1.000 MW eléctricos",
+   "basis_en": "1,000 MW electric",
+   "source": "Typical size"
+  },
+  {
+   "id": "spain",
+   "kind": "power",
+   "value": 29233561643.835617,
+   "es": [
+    "vez el consumo eléctrico de España",
+    "veces el consumo eléctrico de España"
+   ],
+   "en": [
+    "time the electricity use of Spain",
+    "times the electricity use of Spain"
+   ],
+   "basis_es": "29 GW de media en 2025",
+   "basis_en": "29 GW on average in 2025",
+   "source": "Red Eléctrica 2025: 256,086 GWh"
+  },
+  {
+   "id": "bulb",
+   "kind": "energy",
+   "value": 36000.0,
+   "es": [
+    "hora de una bombilla LED",
+    "horas de una bombilla LED"
+   ],
+   "en": [
+    "hour of an LED bulb",
+    "hours of an LED bulb"
+   ],
+   "basis_es": "Una bombilla de 10 W",
+   "basis_en": "A 10 W bulb",
+   "source": "Assumption"
+  },
+  {
+   "id": "phone",
+   "kind": "energy",
+   "value": 54000,
+   "es": [
+    "carga completa de móvil",
+    "cargas completas de móvil"
+   ],
+   "en": [
+    "full phone charge",
+    "full phone charges"
+   ],
+   "basis_es": "15 Wh cada una",
+   "basis_en": "15 Wh each",
+   "source": "Assumption"
+  },
+  {
+   "id": "kettle",
+   "kind": "energy",
+   "value": 334880,
+   "es": [
+    "litro de agua llevado a hervir",
+    "litros de agua llevados a hervir"
+   ],
+   "en": [
+    "litre of water brought to the boil",
+    "litres of water brought to the boil"
+   ],
+   "basis_es": "Desde 20 °C, sin pérdidas",
+   "basis_en": "From 20 °C, with no losses",
+   "source": "Physics: specific heat of water"
+  },
+  {
+   "id": "mountain",
+   "kind": "energy",
+   "value": 529559.1,
+   "es": [
+    "subida al Monte Abantos",
+    "subidas al Monte Abantos"
+   ],
+   "en": [
+    "climb of Mount Abantos",
+    "climbs of Mount Abantos"
+   ],
+   "basis_es": "75 kg y 720 m de desnivel. Solo el trabajo contra la gravedad",
+   "basis_en": "75 kg and 720 m of ascent. Only the work against gravity",
+   "source": "Physics: weight times height"
+  },
+  {
+   "id": "car",
+   "kind": "energy",
+   "value": 684000.0,
+   "es": [
+    "kilómetro en coche eléctrico",
+    "kilómetros en coche eléctrico"
+   ],
+   "en": [
+    "kilometre in an electric car",
+    "kilometres in an electric car"
+   ],
+   "basis_es": "19 kWh cada 100 km",
+   "basis_en": "19 kWh per 100 km",
+   "source": "Real-world average, rounded"
+  },
+  {
+   "id": "shower",
+   "kind": "energy",
+   "value": 6279000,
+   "es": [
+    "ducha caliente",
+    "duchas calientes"
+   ],
+   "en": [
+    "hot shower",
+    "hot showers"
+   ],
+   "basis_es": "60 litros calentados 25 °C",
+   "basis_en": "60 litres heated by 25 °C",
+   "source": "Physics: specific heat of water"
+  },
+  {
+   "id": "person",
+   "kind": "energy",
+   "value": 8368000,
+   "es": [
+    "día de comida de una persona",
+    "días de comida de una persona"
+   ],
+   "en": [
+    "day of food for one person",
+    "days of food for one person"
+   ],
+   "basis_es": "2.000 kilocalorías",
+   "basis_en": "2,000 kilocalories",
+   "source": "Usual reference intake"
+  },
+  {
+   "id": "home",
+   "kind": "energy",
+   "value": 34520547.94520548,
+   "es": [
+    "día de luz de una casa",
+    "días de luz de una casa"
+   ],
+   "en": [
+    "day of electricity for a home",
+    "days of electricity for a home"
+   ],
+   "basis_es": "3.500 kWh al año",
+   "basis_en": "3,500 kWh a year",
+   "source": "IDAE: about 3,500 kWh a year"
+  },
+  {
+   "id": "bottle",
+   "kind": "energy",
+   "value": 591250000.0,
+   "es": [
+    "bombona de butano",
+    "bombonas de butano"
+   ],
+   "en": [
+    "butane bottle",
+    "butane bottles"
+   ],
+   "basis_es": "12,5 kg",
+   "basis_en": "12.5 kg",
+   "source": "IPCC 2006, net calorific value"
+  },
+  {
+   "id": "barrel",
+   "kind": "energy",
+   "value": 5996937466.29208,
+   "es": [
+    "barril de petróleo",
+    "barriles de petróleo"
+   ],
+   "en": [
+    "barrel of oil",
+    "barrels of oil"
+   ],
+   "basis_es": "159 litros",
+   "basis_en": "159 litres",
+   "source": "EIA, U.S. Energy Information Administration"
+  },
+  {
+   "id": "homeyear",
+   "kind": "energy",
+   "value": 12600000000.0,
+   "es": [
+    "año de luz de una casa",
+    "años de luz de una casa"
+   ],
+   "en": [
+    "year of electricity for a home",
+    "years of electricity for a home"
+   ],
+   "basis_es": "3.500 kWh",
+   "basis_en": "3,500 kWh",
+   "source": "IDAE: about 3,500 kWh a year"
+  },
+  {
+   "id": "city",
+   "kind": "energy",
+   "value": 5128767123287.671,
+   "es": [
+    "día de luz de una ciudad de 100.000 habitantes",
+    "días de luz de una ciudad de 100.000 habitantes"
+   ],
+   "en": [
+    "day of electricity for a city of 100,000",
+    "days of electricity for a city of 100,000"
+   ],
+   "basis_es": "1,4 GWh al día, con su industria y sus servicios",
+   "basis_en": "1.4 GWh a day, industry and services included",
+   "source": "Red Eléctrica 2025: 256,086 GWh; INE population: about 5,200 kWh per person a year, industry included"
+  },
+  {
+   "id": "reactor",
+   "kind": "energy",
+   "value": 86400000000000.0,
+   "es": [
+    "día de un reactor nuclear",
+    "días de un reactor nuclear"
+   ],
+   "en": [
+    "day of a nuclear reactor",
+    "days of a nuclear reactor"
+   ],
+   "basis_es": "1.000 MW durante 24 horas",
+   "basis_en": "1,000 MW for 24 hours",
+   "source": "Typical size"
+  },
+  {
+   "id": "spain",
+   "kind": "energy",
+   "value": 9.219096e+17,
+   "es": [
+    "año de electricidad de España",
+    "años de electricidad de España"
+   ],
+   "en": [
+    "year of electricity for Spain",
+    "years of electricity for Spain"
+   ],
+   "basis_es": "256.086 GWh en 2025",
+   "basis_en": "256,086 GWh in 2025",
+   "source": "Red Eléctrica 2025"
+  }
+ ]
+}

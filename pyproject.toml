@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyenergyx"
+version = "1.0.0"
+description = "Convert energy and power units, and see them in everyday things: bulbs, showers, homes, cities"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mario D. González Ronda" }]
+keywords = ["energy", "power", "units", "conversion", "kwh"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Scientific/Engineering"]
+
+[project.urls]
+Homepage = "https://abantoslab.com/conversor-de-energia/"
+Repository = "https://github.com/mariodgr/pyenergyx"
+
+[project.scripts]
+pyenergyx = "pyenergyx.__main__:main"
+
+[tool.setuptools]
+packages = ["pyenergyx"]
+
+[tool.setuptools.package-data]
+pyenergyx = ["data.json"]

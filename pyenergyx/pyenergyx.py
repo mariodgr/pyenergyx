@@ -1,112 +1,111 @@
+"""PyEnergyX: energy and power conversion, and what those figures look like in everyday life."""
+import json
+from collections import namedtuple
+from pathlib import Path
+
+DATA = json.loads((Path(__file__).parent / "data.json").read_text(encoding="utf-8"))
+UNITS = {u["id"]: u for u in DATA["units"]}
+Equivalent = namedtuple("Equivalent", "id amount text basis source")
+
+_folded = {}
+for _id in UNITS:
+    _folded.setdefault(_id.casefold(), []).append(_id)
+
+
 class ConversionError(Exception):
-    """
-    Exception raised for errors in the conversion process.
-    """
-    pass
+    """Unknown unit, invalid value, or an attempt to mix energy and power."""
+
+
+def _unit(name):
+    if name in UNITS:
+        return UNITS[name]
+    found = _folded.get(str(name).casefold(), [])
+    if len(found) == 1:                      # 'kwh' is accepted as 'kWh'
+        return UNITS[found[0]]
+    raise ConversionError(f"Unknown energy unit: {name}")
+
+
+def _check(value):
+    if value is None or isinstance(value, (str, bytes, bool)):
+        raise ConversionError(f"Invalid value: {value!r}")
+    return value
+
+
+def convert(value, from_unit, to_unit):
+    """Convert between two units of the same kind. NumPy arrays and pandas Series work too."""
+    a, b = _unit(from_unit), _unit(to_unit)
+    if a["kind"] != b["kind"]:
+        raise ConversionError(
+            f"{a['id']} measures {a['kind']} and {b['id']} measures {b['kind']}. "
+            "Time is needed to go from one to the other: use energy() or power()."
+        )
+    try:
+        return _check(value) * a["factor"] / b["factor"]
+    except (TypeError, ValueError, OverflowError) as error:
+        raise ConversionError(f"Error performing conversion: {error}") from error
+
+
+def energy(value, power_unit, hours, to="kWh"):
+    """Energy used by a constant power over some hours: energy(5, 'kW', hours=2) is 10 kWh."""
+    return convert(convert(value, power_unit, "W") * _check(hours) * 3600, "J", to)
+
+
+def power(value, energy_unit, hours, to="kW"):
+    """Average power when an energy is spread over some hours: power(10, 'kWh', hours=2) is 5 kW."""
+    if not _check(hours) > 0:
+        raise ConversionError("hours must be greater than zero")
+    return convert(convert(value, energy_unit, "J") / (hours * 3600), "W", to)
+
+
+def units(kind=None):
+    """List of units. kind can be 'energy' or 'power'."""
+    return [dict(u) for u in DATA["units"] if kind in (None, u["kind"])]
+
+
+def _number(x, lang):
+    x = float(f"{x:.3g}")                    # everyday figures are estimates: three digits are enough
+    if x and (abs(x) >= 1e15 or abs(x) < 0.001):
+        text = f"{x:.2e}"
+        return text.replace(".", ",") if lang == "es" else text
+    decimals = 0 if abs(x) >= 100 else 1 if abs(x) >= 10 else 2 if abs(x) >= 0.1 else 4
+    text = f"{x:,.{decimals}f}"
+    if "." in text:
+        text = text.rstrip("0").rstrip(".")
+    return text.translate(str.maketrans(",.", ".,")) if lang == "es" else text
+
+
+def equivalents(value, unit, lang="en"):
+    """The same amount in everyday things: bulbs, showers, homes, cities... lang is 'en' or 'es'."""
+    if lang not in ("en", "es"):
+        raise ConversionError(f"Unknown language: {lang}")
+    u, out = _unit(unit), []
+    for q in DATA["equivalents"]:
+        if q["kind"] == u["kind"]:
+            amount = float(_check(value)) * u["factor"] / q["value"]
+            shown = _number(amount, lang)
+            out.append(Equivalent(q["id"], amount, f"{shown} {q[lang][shown != '1']}", q["basis_" + lang], q["source"]))
+    return out
+
+
+def humanize(value, unit, lang="en"):
+    """One sentence with the easiest equivalent to picture."""
+    options = equivalents(value, unit, lang)
+    for low, high in ((1, 1000), (1, float("inf"))):
+        for q in options:
+            if low <= abs(q.amount) < high:
+                return q.text
+    return options[0].text
 
 
 class EnergyConverter:
-    """
-    A class for converting between different units of energy.
-    """
-
-    btu_IT = 1055.05585262
-
-    base_units = {
-        'J': (1, 'J'),
-        'kJ': (1e3, 'kJ'),
-        'MJ': (1e6, 'MJ'),
-        'GJ': (1e9, 'GJ'),
-        'TJ': (1e12, 'TJ'),
-        'cal': (4.184, 'cal'),
-        'Btu': (btu_IT, 'Btu'),
-        'therm': (btu_IT * 1e5, 'Therm'),
-        'MMBtu': (btu_IT * 1e6, 'MMBtu'),
-        'quad': (btu_IT * 1e15, 'quad'),
-        'eV': (1.60218e-19, 'eV'),
-        'tonneTNT': (4.184e9, 'tTNT'),
-        'TWyr': (31.54e18, 'TWyr'),
-        'kWh': (60 * 60 * 1e3, 'kWh'),
-        'short_ton_coal': (18.82e6 * btu_IT, 'st Coal'),
-        'long_ton_coal': (18.82e6 * (2240/2000) * btu_IT, 'lt Coal'),
-        'cord_wood': (20e6 * btu_IT, 'cord Wood'),
-        'cubic_foot_ng': (1036 * btu_IT, 'ft3 NG'),
-        'oil_bbl': (5684000 * btu_IT, 'bbl Oil'),
-        'bbl_av_gasoline': (5.326e9, 'bbl Aviation Gasoline'),
-        'gal_gasoline': (120214.286 * btu_IT, 'gal Gasoline'),
-        'gal_diesel': (137380.952 * btu_IT, 'gal Diesel'),
-        'gal_heating_oil': (138500 * btu_IT, 'gal Heating Oil'),
-        'bbl_residual_oil': (6.287e6 * btu_IT, 'bbl Residual Oil'),
-        'gal_propane': (91452 * btu_IT, 'gal Propane'),
-        'food_calorie': (1000 * 4.184, 'Food Calorie'),
-        'toe': (4.187e10, 'toe'),
-        'tce': (2.93e10, 'tce'),
-        'boe': (6.118e9, 'boe'),
-        'horsepower_h': (2684519.5368856, 'hph'),
-    }
-
+    """Original interface from version 0.x. It keeps working."""
 
     def __init__(self):
-        """
-        Initialize a new instance of the EnergyConverter class.
-        """
-        self.conversion_factors, self.friendly_names = self.create_conversion_factors()
-
-    def create_conversion_factors(self):
-        """
-        Create a dictionary of conversion factors and friendly names for all units.
-        """
-        conversion_factors = {}
-        friendly_names = {}
-
-        for base_unit, (base_value, friendly_name) in self.base_units.items():
-            conversion_factors[base_unit] = base_value
-            friendly_names[base_unit] = friendly_name
-
-        return conversion_factors, friendly_names
-
-
-        return conversion_factors, friendly_names
+        self.conversion_factors = {u["id"]: u["factor"] for u in DATA["units"]}
+        self.friendly_names = {u["id"]: u["label"] for u in DATA["units"]}
 
     def get_units(self):
-        """
-        Get a list of the available units of energy.
-
-        Returns:
-        list: A list of dictionaries, each containing the 'abbreviation' and 'name' of a unit of energy.
-        """
-        return [{'abbreviation': unit, 'name': self.friendly_names[unit]} for unit in self.conversion_factors.keys()]
+        return [{"abbreviation": k, "name": v} for k, v in self.friendly_names.items()]
 
     def convert(self, value, from_unit, to_unit):
-        """
-        Convert a given value from one unit of energy to another.
-
-        Args:
-        value (float): The value to convert.
-        from_unit (str): The unit to convert from.
-        to_unit (str): The unit to convert to.
-
-        Returns:
-        float: The converted value.
-
-        Raises:
-        ConversionError: If there is a problem with the conversion, such as unknown units or invalid values.
-        """
-
-        # Error checking: make sure the units are known
-        if from_unit not in self.conversion_factors:
-            raise ConversionError(f"Unknown energy unit: {from_unit}")
-        if to_unit not in self.conversion_factors:
-            raise ConversionError(f"Unknown energy unit: {to_unit}")
-
-        try:
-            # Convert from the source unit to Joules
-            joules = value * self.conversion_factors[from_unit]
-
-            # Then convert from Joules to the destination unit
-            result = joules / self.conversion_factors[to_unit]
-
-            return result
-
-        except Exception as e:
-            raise ConversionError(f"Error performing conversion: {str(e)}")
+        return convert(value, from_unit, to_unit)
