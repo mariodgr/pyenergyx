@@ -59,7 +59,6 @@ Code written for version 0.2 keeps working.
 ## More from Abantos Lab
 
 - [Iris](https://abantoslab.com/en/iris/): a colour wheel for picking harmonious palettes.
-- [Hogarfax](https://hogarfax.com): reports on homes in Spain, built from public data on natural hazards, planning and buildings.
 - [HK Protocol](https://hkprotocol.com): a text editor that records how you write, to tell human writing from automated writing.
 
 ## License
